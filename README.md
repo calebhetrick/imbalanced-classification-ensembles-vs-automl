@@ -6,16 +6,16 @@ Predicting which bank customers will sign up for a term deposit after a marketin
 
 ## The accuracy paradox
 
-With an 89/11 class split, a model can score 90% accuracy while missing most of the customers the campaign is looking for. That's what happened here:
+With an 89/11 class split, a model can score 90% accuracy while missing most of the customers the campaign is looking for. The two most accurate models here caught only 21% and 44% of subscribers:
 
 | Model | Accuracy | Sensitivity (subscribers caught) | Balanced accuracy |
 |---|---|---|---|
-| Random forest (AutoML) | **90.1%** | 21.4% | 59.9% |
-| XGBoost (AutoML) | 90.3% | 43.9% | 69.9% |
+| Random forest (AutoML) | 90.1% | 21.4% | 59.9% |
+| XGBoost (AutoML) | **90.3%** | 43.9% | 69.9% |
 | Gradient boosting, hand-tuned + SMOTE | 88.5% | 55.2% | 73.7% |
 | **Logistic regression (AutoML)** | 82.5% | **73.5%** | **78.6%** |
 
-For a marketing team, a missed subscriber is lost revenue while an extra call is cheap. So **logistic regression is the right choice despite the lowest accuracy**: it finds more than three times as many subscribers as the "most accurate" model.
+For a marketing team, a missed subscriber is lost revenue while an extra call is cheap. So **logistic regression is the right choice despite the lowest accuracy**: it catches about three times as many subscribers as the random forest and two-thirds more than XGBoost.
 
 ## Approach
 
